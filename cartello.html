@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Cartello per il bancone</title>
+  <link rel="icon" href="icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stampa.css?v=1">
+</head>
+<body>
+  <!-- Parte solo a schermo: spiegazione, bottoni e modulo. In stampa sparisce. -->
+  <div class="barra-schermo solo-schermo">
+    <h1>Cartello per il bancone</h1>
+    <p>Stampalo su un foglio A4 e mettilo vicino alla cassa. Il cliente inquadra il codice, gli si apre WhatsApp con il messaggio già scritto e preme Invia: così è lui a scriverti per primo.</p>
+
+    <div id="cartello-pronto" hidden>
+      <p>Se i colori non escono, nella finestra di stampa apri "Altre impostazioni" e spunta "Grafica di sfondo".</p>
+      <p>Il codice apre questo link (puoi provarlo): <a id="cartello-link-prova" href="#" target="_blank" rel="noopener noreferrer"></a></p>
+      <div class="riga-bottoni">
+        <button type="button" id="cartello-stampa" class="bottone bottone-principale">🖨️ Stampa</button>
+        <button type="button" id="cartello-cambia" class="bottone bottone-secondario">Cambia nome o numero</button>
+      </div>
+    </div>
+
+    <p id="cartello-errore-qr" class="riquadro-errore" hidden></p>
+
+    <form id="cartello-modulo" class="modulo" novalidate hidden>
+      <h2>Dati del negozio</h2>
+      <p id="cartello-spiegazione">Scrivi il nome del negozio e il numero WhatsApp per preparare il cartello.</p>
+      <div class="campi">
+        <label class="campo">
+          <span class="campo-etichetta">Nome del negozio</span>
+          <input id="cartello-campo-nome" type="text" maxlength="80" autocomplete="organization">
+          <span id="cartello-errore-nome" class="campo-errore" hidden></span>
+        </label>
+        <label class="campo">
+          <span class="campo-etichetta">Numero WhatsApp del negozio</span>
+          <input id="cartello-campo-numero" type="tel" inputmode="tel" maxlength="25" autocomplete="tel">
+          <span class="campo-aiuto">Con il prefisso, per esempio +39 333 123 4567</span>
+          <span id="cartello-errore-numero" class="campo-errore" hidden></span>
+        </label>
+      </div>
+      <div class="riga-bottoni">
+        <button type="submit" class="bottone bottone-principale">Prepara il cartello</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Il cartello vero e proprio: un foglio A4 -->
+  <main id="cartello-foglio" class="foglio foglio-cartello" hidden>
+    <header class="cartello-testata">
+      <div id="cartello-nome" class="cartello-nome"></div>
+    </header>
+
+    <h1 class="cartello-titolo">Vuoi sapere quando arriva il tuo ordine e ricevere le nostre offerte?</h1>
+    <p class="cartello-sottotitolo">Inquadra il codice e scrivici su WhatsApp</p>
+
+    <div class="cartello-qr-cornice">
+      <div id="cartello-qr"></div>
+    </div>
+
+    <ol class="cartello-passi">
+      <li><span class="cartello-passo-numero">1</span>Inquadra il codice con la fotocamera</li>
+      <li><span class="cartello-passo-numero">2</span>Premi Invia: il messaggio è già scritto</li>
+      <li><span class="cartello-passo-numero">3</span>Salva il nostro numero in rubrica</li>
+    </ol>
+
+    <p class="cartello-oppure">oppure scrivici al numero</p>
+    <p id="cartello-numero" class="cartello-numero"></p>
+
+    <p class="cartello-privacy">I tuoi dati sono usati solo per avvisarti. Puoi smettere quando vuoi scrivendo STOP. Informativa al banco.</p>
+  </main>
+
+  <script src="qr.js?v=1"></script>
+  <script src="cartello.js?v=1"></script>
+</body>
+</html>

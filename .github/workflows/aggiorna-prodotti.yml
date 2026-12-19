@@ -1,0 +1,46 @@
+# Aggiorna l'elenco dei prodotti (prodotti/*.json) una volta al mese.
+# Scarica i file pubblici di AIFA e del Ministero della Salute, li filtra con
+# prepara_elenco_prodotti.py e, se qualcosa è cambiato, fa un commit.
+# Se la fonte cambia formato lo script si ferma con un errore: il workflow
+# fallisce e i file vecchi restano come sono.
+name: Aggiorna l'elenco dei prodotti
+
+on:
+  schedule:
+    - cron: "17 4 3 * *"     # il giorno 3 di ogni mese alle 4:17 (ora UTC)
+  workflow_dispatch:          # si può lanciare anche a mano dalla scheda Actions
+
+permissions:
+  contents: write
+
+concurrency:
+  group: aggiorna-prodotti
+  cancel-in-progress: false
+
+jobs:
+  aggiorna:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Scarica il repository
+        uses: actions/checkout@v4
+
+      - name: Prepara Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Prepara l'elenco dei prodotti
+        run: python prepara_elenco_prodotti.py --cartella-download "$RUNNER_TEMP/scaricati"
+
+      - name: Salva le modifiche (solo se ci sono)
+        run: |
+          if [ -z "$(git status --porcelain -- prodotti)" ]; then
+            echo "L'elenco non è cambiato: niente da salvare."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add prodotti
+          git commit -m "Aggiorna l'elenco dei prodotti (AIFA e Ministero della Salute)"
+          git push

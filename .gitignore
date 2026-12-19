@@ -1,0 +1,16 @@
+# strumenti delle prove (si reinstallano con npm install dentro prove/)
+node_modules/
+prove/node_modules/
+
+# file scaricati per preparare l'elenco dei prodotti (sono grandi e si riscaricano)
+*.zip
+confezioni_fornitura.csv
+scaricati/
+
+# Python
+__pycache__/
+*.pyc
+
+# file del sistema
+Thumbs.db
+.DS_Store

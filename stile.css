@@ -1,0 +1,1746 @@
+/* =====================================================================
+   Avvisi parafarmacia - stile dell'app
+   Colori: bianco e verde erba, sempre chiari (niente modalità scura).
+   Telefono prima, poi le regole per il PC (da 900px in su).
+   ===================================================================== */
+
+
+/* ---------------------------------------------------------------------
+   1. Variabili (i nomi sono quelli di accordi.md, punto 4)
+   --------------------------------------------------------------------- */
+:root {
+  --verde: #2E7D32;             /* bottoni principali, testo bianco sopra */
+  --verde-scuro: #1B5E20;       /* hover e titoli */
+  --verde-vivo: #4CAF50;        /* dettagli e bordi attivi */
+  --verde-chiaro: #EAF6E6;      /* sfondi di carte e schede */
+  --verde-chiarissimo: #F5FBF3; /* sfondo della pagina */
+  --bianco: #FFFFFF;
+  --testo: #1F2A1F;
+  --testo-leggero: #5B6B5B;
+  --bordo: #D5E8D0;
+  --rosso: #C62828;             /* pericolo */
+  --rosso-chiaro: #FDECEA;
+  --giallo: #8A6D00;            /* attenzione, per il testo */
+  --giallo-chiaro: #FFF6D6;
+  --raggio: 12px;
+  --ombra: 0 1px 3px rgba(0, 0, 0, .08), 0 4px 12px rgba(46, 125, 50, .08);
+
+  /* variabili in più, usate solo qui dentro */
+  --verde-tenue: #D6EDCF;       /* pillola della scheda attiva sul telefono */
+  --bordo-campo: #7A947A;       /* bordo dei campi: contrasto 3:1 sul bianco */
+  --fumetto: #DCF8C6;           /* fumetto dell'anteprima del messaggio */
+  --ombra-forte: 0 12px 40px rgba(20, 50, 22, .22), 0 2px 8px rgba(0, 0, 0, .08);
+  --altezza-schede: 66px;       /* barra delle schede in basso sul telefono */
+  --caratteri: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif,
+               "Segoe UI Emoji", "Apple Color Emoji", "Noto Color Emoji";
+  --caratteri-fissi: ui-monospace, "Cascadia Mono", Consolas, "SF Mono", Menlo, monospace;
+
+  color-scheme: light only;
+}
+
+
+/* ---------------------------------------------------------------------
+   2. Base: pagina, testo, link, focus
+   --------------------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+/* tutto quello che ha l'attributo hidden sparisce, sempre */
+[hidden] {
+  display: none !important;
+}
+
+/* anti-clickjacking: la pagina resta invisibile finché accesso.js
+   non controlla che non sia dentro un iframe */
+body.non-verificato {
+  display: none !important;
+}
+
+html {
+  color-scheme: light only;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 80px;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100dvh;
+  background: var(--verde-chiarissimo);
+  color: var(--testo);
+  font-family: var(--caratteri);
+  font-size: 16px;
+  line-height: 1.5;
+  overflow-wrap: break-word;
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: rgba(46, 125, 50, .15);
+}
+
+h1,
+h2,
+h3,
+h4 {
+  margin: 0 0 .5em;
+  color: var(--verde-scuro);
+  line-height: 1.25;
+}
+
+h1 { font-size: 1.6rem; }
+h2 { font-size: 1.35rem; }
+h3 { font-size: 1.1rem; }
+h4 { font-size: 1rem; }
+
+p {
+  margin: 0 0 .75em;
+}
+
+small {
+  color: var(--testo-leggero);
+  font-size: .85rem;
+}
+
+a {
+  color: var(--verde-scuro);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+}
+
+hr {
+  border: 0;
+  border-top: 1px solid var(--bordo);
+  margin: 16px 0;
+}
+
+code {
+  font-family: var(--caratteri-fissi);
+  font-size: .92em;
+  background: var(--verde-chiarissimo);
+  border: 1px solid var(--bordo);
+  border-radius: 6px;
+  padding: 1px 6px;
+  word-break: break-all;
+}
+
+kbd {
+  font-family: var(--caratteri-fissi);
+  font-size: .85em;
+  background: var(--bianco);
+  border: 1px solid var(--bordo-campo);
+  border-bottom-width: 2px;
+  border-radius: 5px;
+  padding: 0 5px;
+  white-space: nowrap;
+}
+
+mark {
+  background: #FFF0B3;
+  color: inherit;
+  border-radius: 3px;
+  padding: 0 1px;
+}
+
+ul,
+ol {
+  padding-left: 1.3em;
+  margin: 0 0 .75em;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  text-align: left;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--bordo);
+  vertical-align: top;
+}
+
+th {
+  color: var(--verde-scuro);
+  font-size: .9rem;
+}
+
+details > summary {
+  cursor: pointer;
+  font-weight: 600;
+  color: var(--verde-scuro);
+}
+
+button {
+  font: inherit;
+}
+
+::selection {
+  background: #C8E6C9;
+  color: var(--testo);
+}
+
+/* focus ben visibile quando si usa la tastiera */
+:focus-visible {
+  outline: 3px solid var(--verde);
+  outline-offset: 2px;
+}
+
+
+/* ---------------------------------------------------------------------
+   3. Schermata di accesso
+   --------------------------------------------------------------------- */
+#schermata-accesso {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: max(24px, env(safe-area-inset-top)) 16px max(24px, env(safe-area-inset-bottom));
+  background:
+    radial-gradient(circle at 12% 8%, var(--verde-tenue) 0, rgba(214, 237, 207, 0) 38%),
+    radial-gradient(circle at 92% 92%, var(--verde-tenue) 0, rgba(214, 237, 207, 0) 42%),
+    linear-gradient(180deg, var(--verde-chiarissimo), var(--bianco));
+}
+
+.accesso-scatola {
+  width: 100%;
+  max-width: 420px;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: 20px;
+  box-shadow: 0 10px 40px rgba(46, 125, 50, .14), 0 2px 6px rgba(0, 0, 0, .05);
+  padding: 32px 24px 28px;
+  text-align: center;
+}
+
+.accesso-logo {
+  display: block;
+  width: 76px;
+  height: 76px;
+  margin: 0 auto 14px;
+  filter: drop-shadow(0 6px 14px rgba(46, 125, 50, .28));
+}
+
+.accesso-titolo {
+  font-size: 1.45rem;
+  margin: 0 0 22px;
+  color: var(--verde-scuro);
+}
+
+#accesso-contenuto {
+  text-align: left;
+}
+
+/* nella schermata di accesso i bottoni occupano tutta la larghezza */
+#accesso-contenuto .bottone {
+  width: 100%;
+}
+
+/* il QR per attivare l'Authenticator */
+#accesso-contenuto img {
+  display: block;
+  width: 100%;
+  max-width: 220px;
+  margin: 12px auto;
+  padding: 8px;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+}
+
+/* il campo del codice a 6 cifre: cifre grandi e distanziate */
+input[autocomplete="one-time-code"] {
+  font-size: 1.5rem;
+  letter-spacing: .35em;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+
+/* ---------------------------------------------------------------------
+   4. Testata (in alto) e schede del PC
+   --------------------------------------------------------------------- */
+.testata {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: calc(56px + env(safe-area-inset-top));
+  padding-top: env(safe-area-inset-top);
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
+  background: var(--verde);
+  color: var(--bianco);
+  box-shadow: 0 2px 10px rgba(27, 94, 32, .25);
+}
+
+/* nome del negozio, con l'icona davanti */
+.testata-nome {
+  flex: 1 1 auto;
+  min-width: 0;
+  min-height: 34px;
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 34px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.testata-nome::before {
+  content: "";
+  display: inline-block;
+  vertical-align: top;
+  width: 34px;
+  height: 34px;
+  margin-right: 10px;
+  border-radius: 9px;
+  background: url("icona.svg") center / contain no-repeat;
+  box-shadow: 0 0 0 2px rgba(255, 255, 255, .75);
+}
+
+.testata :focus-visible {
+  outline-color: var(--bianco);
+}
+
+/* sul telefono le schede in alto non ci sono */
+.schede-pc {
+  display: none;
+}
+
+.schede-pc .bottone-scheda {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 16px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--bianco);
+  font-weight: 600;
+  font-size: .98rem;
+  cursor: pointer;
+  transition: background-color .15s ease, color .15s ease;
+}
+
+.schede-pc .icona-scheda {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.schede-pc .bottone-scheda.attivo {
+  background: var(--bianco);
+  color: var(--verde-scuro);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, .15);
+}
+
+
+/* ---------------------------------------------------------------------
+   5. Schede del telefono (barra fissa in basso, come in un'app)
+   --------------------------------------------------------------------- */
+.schede-telefono {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 60;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
+  background: var(--bianco);
+  border-top: 1px solid var(--bordo);
+  box-shadow: 0 -4px 16px rgba(46, 125, 50, .08);
+}
+
+.schede-telefono .bottone-scheda {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-width: 0;
+  min-height: 60px;
+  padding: 4px 2px 6px;
+  border: 0;
+  border-radius: 12px;
+  background: transparent;
+  color: var(--testo-leggero);
+  font-size: .75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* l'icona sta dentro una pillola che si colora quando la scheda è attiva */
+.schede-telefono .icona-scheda {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56px;
+  height: 30px;
+  border-radius: 999px;
+  font-size: 1.25rem;
+  line-height: 1;
+  filter: grayscale(.4);
+  opacity: .85;
+  transition: background-color .15s ease, filter .15s ease;
+}
+
+.schede-telefono .testo-scheda {
+  max-width: 100%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.schede-telefono .bottone-scheda.attivo {
+  color: var(--verde-scuro);
+}
+
+.schede-telefono .bottone-scheda.attivo .icona-scheda {
+  background: var(--verde-tenue);
+  filter: none;
+  opacity: 1;
+}
+
+.schede-telefono .bottone-scheda:focus-visible {
+  outline-offset: -3px;
+}
+
+
+/* ---------------------------------------------------------------------
+   6. Contenuto e schede
+   --------------------------------------------------------------------- */
+.contenuto {
+  display: block;
+  width: 100%;
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 16px max(16px, env(safe-area-inset-right)) calc(var(--altezza-schede) + env(safe-area-inset-bottom) + 28px) max(16px, env(safe-area-inset-left));
+}
+
+.scheda:not([hidden]) {
+  animation: compare-dal-basso .2s ease-out;
+}
+
+
+/* ---------------------------------------------------------------------
+   7. Barra degli strumenti, titolo, ricerca, filtri
+   --------------------------------------------------------------------- */
+.barra-strumenti {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 16px;
+}
+
+.titolo-scheda {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  font-size: 1.35rem;
+  font-weight: 700;
+  color: var(--verde-scuro);
+}
+
+/* sul telefono la ricerca e i filtri vanno sotto, larghi quanto lo schermo */
+.barra-strumenti > .campo-cerca,
+.barra-strumenti > .filtri {
+  order: 10;
+  flex: 1 1 100%;
+  width: auto;
+  min-width: 0;
+}
+
+.barra-strumenti > .filtri {
+  order: 11;
+  margin: 0;
+}
+
+/* campo di ricerca con la lente */
+.campo-cerca {
+  padding-left: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%235B6B5B' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.6-3.6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: 13px center;
+  background-size: 20px 20px;
+}
+
+/* pillole dei filtri: sul telefono scorrono in orizzontale */
+.filtri {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding: 2px 2px 6px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.filtri::-webkit-scrollbar {
+  display: none;
+}
+
+.filtro,
+.bottone.filtro {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex: 0 0 auto;
+  min-height: 44px;
+  padding: 6px 16px;
+  border: 1.5px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--bianco);
+  color: var(--testo);
+  font-size: .92rem;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  box-shadow: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease;
+}
+
+.filtro.attivo,
+.bottone.filtro.attivo {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--bianco);
+}
+
+
+/* ---------------------------------------------------------------------
+   8. Bottoni
+   --------------------------------------------------------------------- */
+.bottone {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 18px;
+  border: 1.5px solid var(--bordo);
+  border-radius: 10px;
+  background: var(--bianco);
+  color: var(--verde-scuro);
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color .15s ease, border-color .15s ease, color .15s ease, box-shadow .15s ease, transform .05s ease;
+}
+
+.bottone:active {
+  transform: translateY(1px);
+}
+
+.bottone:disabled,
+.bottone[aria-disabled="true"] {
+  opacity: .5;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+.bottone-principale {
+  background: var(--verde);
+  border-color: var(--verde);
+  color: var(--bianco);
+  box-shadow: 0 2px 6px rgba(46, 125, 50, .25);
+}
+
+.bottone-secondario {
+  background: var(--bianco);
+  border-color: var(--verde);
+  color: var(--verde-scuro);
+}
+
+.bottone-pericolo {
+  background: var(--rosso);
+  border-color: var(--rosso);
+  color: var(--bianco);
+}
+
+.bottone-piccolo {
+  min-height: 36px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: .9rem;
+}
+
+/* il bottone grande che apre la chat di WhatsApp (il 💬 lo mette il CSS) */
+.bottone-whatsapp {
+  min-height: 54px;
+  min-width: min(100%, 260px);
+  padding: 14px 26px;
+  border: 1.5px solid var(--verde-scuro);
+  border-radius: 14px;
+  background: linear-gradient(180deg, var(--verde), var(--verde-scuro));
+  color: var(--bianco);
+  font-size: 1.1rem;
+  font-weight: 700;
+  box-shadow: 0 4px 14px rgba(46, 125, 50, .35);
+}
+
+.bottone-whatsapp::before {
+  content: "💬";
+  font-size: 1.25em;
+  line-height: 1;
+}
+
+/* primo tocco di confermaConDoppioTocco: rosso, "Tocca ancora..." */
+.da-confermare,
+.bottone.da-confermare {
+  background: var(--rosso) !important;
+  border-color: var(--rosso) !important;
+  color: var(--bianco) !important;
+  animation: conferma-pulsa 1s ease-in-out infinite;
+}
+
+
+/* ---------------------------------------------------------------------
+   9. Elenchi, carte, stati degli ordini, pillole
+   --------------------------------------------------------------------- */
+.elenco {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 0;
+  list-style: none;
+}
+
+.carta {
+  display: block;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  padding: 16px 18px;
+  min-width: 0;
+}
+
+/* se una carta è un bottone (si tocca tutta) */
+button.carta {
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.carta > :last-child {
+  margin-bottom: 0;
+}
+
+.carta-titolo {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--testo);
+  font-size: 1.05rem;
+  font-weight: 700;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+/* pillole accanto al titolo della carta */
+.carta-titolo .etichetta-stato,
+.carta-titolo .pillola {
+  margin: 0 0 0 8px;
+  vertical-align: 2px;
+}
+
+.carta-titolo > .etichetta-stato:first-child,
+.carta-titolo > .pillola:first-child {
+  margin: 0 8px 0 0;
+}
+
+.carta-sotto {
+  margin: 2px 0 0;
+  color: var(--testo-leggero);
+  font-size: .92rem;
+  overflow-wrap: anywhere;
+}
+
+.carta-azioni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+/* pillola dello stato dell'ordine */
+.etichetta-stato {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 10px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-size: .8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+.etichetta-stato::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: currentColor;
+  flex: none;
+}
+
+.stato-in_attesa {
+  background: var(--giallo-chiaro);
+  border-color: #EED98A;
+  color: var(--giallo);
+}
+
+.stato-in_attesa::before {
+  background: #D9A400;
+}
+
+.stato-arrivato {
+  background: #DDF1D7;
+  border-color: #B5DDAA;
+  color: var(--verde-scuro);
+}
+
+.stato-arrivato::before {
+  background: var(--verde-vivo);
+}
+
+.stato-ritirato {
+  background: #E6ECE6;
+  border-color: #CBD5CB;
+  color: #4A5A4A;
+}
+
+.stato-annullato {
+  background: #F1F1F1;
+  border-color: #DDDDDD;
+  color: #616161;
+  text-decoration: line-through;
+}
+
+.stato-annullato::before {
+  background: #9E9E9E;
+}
+
+/* piccola etichetta generica, per esempio "Avvisi: sì" */
+.pillola {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 10px;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--verde-chiaro);
+  color: var(--verde-scuro);
+  font-size: .8rem;
+  font-weight: 600;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+
+/* quando non c'è niente da mostrare */
+.vuoto {
+  margin: 8px 0 16px;
+  padding: 32px 20px;
+  border: 2px dashed var(--bordo);
+  border-radius: var(--raggio);
+  background: var(--bianco);
+  color: var(--testo-leggero);
+  text-align: center;
+}
+
+.vuoto::before {
+  content: "🌿";
+  display: block;
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+  line-height: 1;
+}
+
+
+/* ---------------------------------------------------------------------
+   10. Moduli e campi
+   --------------------------------------------------------------------- */
+.modulo {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin: 0;
+  min-width: 0;
+}
+
+.campo {
+  position: relative;   /* serve alla tendina dei suggerimenti */
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.campo-etichetta {
+  color: var(--testo);
+  font-size: .95rem;
+  font-weight: 600;
+}
+
+.campo-aiuto {
+  color: var(--testo-leggero);
+  font-size: .85rem;
+  line-height: 1.4;
+}
+
+.campo-errore {
+  color: var(--rosso);
+  font-size: .88rem;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.campo-aiuto:empty,
+.campo-errore:empty {
+  display: none;
+}
+
+/* campi di testo, numeri, date, tendine e aree di testo
+   (:where tiene bassa la priorità, così le classi come .campo-cerca vincono) */
+:where(input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]):not([type="hidden"]):not([type="button"]):not([type="submit"])),
+:where(textarea),
+:where(select) {
+  display: block;
+  width: 100%;
+  min-height: 46px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 1.5px solid var(--bordo-campo);
+  border-radius: 10px;
+  background-color: var(--bianco);
+  color: var(--testo);
+  font-family: inherit;
+  font-size: 1rem;   /* 16px: così l'iPhone non ingrandisce la pagina */
+  line-height: 1.4;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+
+input[type="search"] {
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+textarea {
+  min-height: 120px;
+  resize: vertical;
+  line-height: 1.45;
+}
+
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-right: 42px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232E7D32' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 12px center;
+  background-size: 20px 20px;
+  cursor: pointer;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--verde);
+  box-shadow: 0 0 0 3px #C8E6C9;
+}
+
+input[aria-invalid="true"],
+textarea[aria-invalid="true"],
+select[aria-invalid="true"] {
+  border-color: var(--rosso);
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #F2F5F2;
+  color: var(--testo-leggero);
+  cursor: not-allowed;
+}
+
+::placeholder {
+  color: var(--testo-leggero);
+  opacity: 1;
+}
+
+/* caselle da spuntare e scelte */
+input[type="checkbox"],
+input[type="radio"] {
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  flex: none;
+  accent-color: var(--verde);
+  cursor: pointer;
+}
+
+.casella {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+  padding: 6px 0;
+  line-height: 1.35;
+  cursor: pointer;
+}
+
+fieldset {
+  margin: 0;
+  padding: 0;
+  border: 0;
+  min-width: 0;
+}
+
+legend {
+  padding: 0;
+  margin-bottom: 6px;
+  font-weight: 600;
+  font-size: .95rem;
+}
+
+/* bottoni affiancati in fondo a un modulo */
+.riga-bottoni {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+/* sul telefono i bottoni della riga si allargano, più facili da toccare */
+.riga-bottoni > .bottone {
+  flex: 1 1 auto;
+}
+
+
+/* ---------------------------------------------------------------------
+   11. Tendina dei suggerimenti (prodotti, clienti)
+   La tendina va messa subito dopo il campo, dentro un genitore con
+   position: relative (.campo lo è già; altrimenti .con-suggerimenti).
+   --------------------------------------------------------------------- */
+.con-suggerimenti {
+  position: relative;
+}
+
+.suggerimenti {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  right: 0;
+  z-index: 30;
+  max-height: 300px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(20, 50, 22, .16), 0 2px 6px rgba(0, 0, 0, .06);
+  scrollbar-width: thin;
+  scrollbar-color: #A5CFA0 transparent;
+}
+
+.suggerimenti:empty {
+  display: none;
+}
+
+.suggerimento {
+  display: block;
+  width: 100%;
+  min-height: 44px;
+  margin: 0;
+  padding: 10px 12px;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--testo);
+  font: inherit;
+  line-height: 1.3;
+  text-align: left;
+  overflow-wrap: anywhere;
+  cursor: pointer;
+}
+
+/* dettagli sotto il nome (confezione, ditta...) */
+.suggerimento small {
+  display: block;
+  margin-top: 2px;
+  color: var(--testo-leggero);
+  font-size: .82rem;
+}
+
+/* scelta con le frecce della tastiera */
+.suggerimento.attivo {
+  background: var(--verde-chiaro);
+  box-shadow: inset 3px 0 0 var(--verde);
+}
+
+/* titoletto di un gruppo dentro la tendina (per esempio "I miei prodotti") */
+.suggerimenti-gruppo {
+  padding: 8px 12px 4px;
+  color: var(--testo-leggero);
+  font-size: .75rem;
+  font-weight: 700;
+  letter-spacing: .04em;
+  text-transform: uppercase;
+}
+
+.suggerimenti .vuoto {
+  margin: 0;
+  padding: 12px;
+  border: 0;
+  font-size: .9rem;
+}
+
+.suggerimenti .vuoto::before {
+  content: none;
+}
+
+
+/* ---------------------------------------------------------------------
+   12. Anteprima del messaggio (fumetto come in una chat)
+   --------------------------------------------------------------------- */
+/* sfondo facoltativo "da chat" attorno all'anteprima */
+.anteprima-chat {
+  padding: 14px 12px;
+  border-radius: var(--raggio);
+  background: #EFEAE2;
+}
+
+.anteprima-messaggio {
+  position: relative;
+  display: block;
+  width: fit-content;
+  min-width: 90px;
+  max-width: min(calc(100% - 10px), 440px);
+  margin: 8px 10px 8px auto;   /* a destra, come un messaggio mandato */
+  padding: 6px 10px 8px;
+  border-radius: 12px 0 12px 12px;
+  background: var(--fumetto);
+  color: #111B21;
+  box-shadow: 0 1px 1.5px rgba(0, 0, 0, .14);
+  font-size: .97rem;
+  line-height: 1.45;
+  white-space: pre-wrap;        /* rispetta i ritorni a capo del testo */
+  overflow-wrap: anywhere;
+  text-align: left;
+}
+
+/* la punta del fumetto, in alto a destra */
+.anteprima-messaggio::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: -9px;
+  width: 0;
+  height: 0;
+  border-left: 10px solid var(--fumetto);
+  border-bottom: 12px solid transparent;
+}
+
+.anteprima-immagine {
+  display: block;
+  max-width: 100%;
+  max-height: 380px;
+  height: auto;
+  margin: 2px 0 6px;
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--bianco);
+}
+
+
+/* ---------------------------------------------------------------------
+   13. Riquadri colorati con una spiegazione
+   --------------------------------------------------------------------- */
+.riquadro-info,
+.riquadro-attenzione,
+.riquadro-errore {
+  margin: 0 0 14px;
+  padding: 12px 16px;
+  border: 1px solid;
+  border-left-width: 5px;
+  border-radius: 10px;
+  color: var(--testo);
+  font-size: .95rem;
+  line-height: 1.45;
+}
+
+.riquadro-info > :last-child,
+.riquadro-attenzione > :last-child,
+.riquadro-errore > :last-child {
+  margin-bottom: 0;
+}
+
+.riquadro-info {
+  background: var(--verde-chiaro);
+  border-color: #C5E3BC;
+  border-left-color: var(--verde-vivo);
+}
+
+.riquadro-attenzione {
+  background: var(--giallo-chiaro);
+  border-color: #EED98A;
+  border-left-color: #D9A400;
+}
+
+.riquadro-errore {
+  background: var(--rosso-chiaro);
+  border-color: #F3C2BC;
+  border-left-color: var(--rosso);
+}
+
+
+/* ---------------------------------------------------------------------
+   14. Contatore e barra di avanzamento della coda
+   --------------------------------------------------------------------- */
+.contatore {
+  display: block;
+  color: var(--verde-scuro);
+  font-size: 2.25rem;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -.02em;
+  font-variant-numeric: tabular-nums;
+}
+
+.contatore small {
+  font-size: .45em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.barra-avanzamento {
+  position: relative;
+  height: 12px;
+  margin: 10px 0 14px;
+  overflow: hidden;
+  border: 1px solid var(--bordo);
+  border-radius: 999px;
+  background: var(--verde-chiaro);
+}
+
+/* la larghezza la mette avvisi.js con elemento.style.width = "40%" */
+.barra-avanzamento-pieno {
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--verde-vivo), var(--verde));
+  transition: width .35s ease;
+}
+
+
+/* ---------------------------------------------------------------------
+   15. Sezioni (blocchi dentro Impostazioni)
+   --------------------------------------------------------------------- */
+.sezione {
+  margin: 0 0 16px;
+  padding: 18px;
+  background: var(--bianco);
+  border: 1px solid var(--bordo);
+  border-radius: var(--raggio);
+  box-shadow: var(--ombra);
+  min-width: 0;
+}
+
+.sezione > :last-child {
+  margin-bottom: 0;
+}
+
+.sezione-titolo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 14px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--bordo);
+  color: var(--verde-scuro);
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+
+/* ---------------------------------------------------------------------
+   16. Finestra (sopra a tutto, con lo sfondo scuro)
+   Sul telefono sale dal basso e occupa quasi tutto lo schermo.
+   --------------------------------------------------------------------- */
+.finestra-sfondo {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: calc(env(safe-area-inset-top) + 14px) 0 0;
+  background: rgba(16, 36, 18, .55);
+  animation: sfondo-compare .18s ease-out;
+}
+
+/* finché la finestra è aperta la pagina sotto non scorre */
+body:has(.finestra-sfondo:not([hidden])) {
+  overflow: hidden;
+}
+
+.finestra {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  max-height: 100%;
+  background: var(--bianco);
+  border-radius: 20px 20px 0 0;
+  box-shadow: var(--ombra-forte);
+  overflow: hidden;
+  animation: finestra-sale .22s ease-out;
+}
+
+.finestra-testata {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 12px 12px 20px;
+  border-bottom: 1px solid var(--bordo);
+  background: var(--bianco);
+  flex: none;
+}
+
+.finestra-testata h2 {
+  flex: 1 1 auto;
+  min-width: 0;
+  margin: 0;
+  color: var(--verde-scuro);
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.finestra-chiudi {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--verde-chiarissimo);
+  color: var(--testo);
+  font-size: 1.15rem;
+  line-height: 1;
+  cursor: pointer;
+  transition: background-color .15s ease;
+}
+
+.finestra-corpo {
+  flex: 1 1 auto;
+  min-height: 0;
+  padding: 18px 20px calc(20px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+  scrollbar-color: #A5CFA0 transparent;
+}
+
+.finestra-corpo > :first-child {
+  margin-top: 0;
+}
+
+
+/* ---------------------------------------------------------------------
+   17. Messaggi brevi dell'app ("toast")
+   Sul telefono stanno sopra la barra delle schede.
+   --------------------------------------------------------------------- */
+.messaggi-app {
+  position: fixed;
+  left: 50%;
+  bottom: calc(var(--altezza-schede) + env(safe-area-inset-bottom) + 12px);
+  z-index: 200;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  width: min(440px, calc(100% - 24px));
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+/* nella schermata di accesso non ci sono le schede: più in basso */
+#app[hidden] ~ .messaggi-app {
+  bottom: calc(env(safe-area-inset-bottom) + 16px);
+}
+
+.messaggio-app {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  max-width: 100%;
+  padding: 12px 16px;
+  border-radius: 14px;
+  background: #2F3E33;
+  color: var(--bianco);
+  box-shadow: var(--ombra-forte);
+  font-size: .95rem;
+  font-weight: 500;
+  line-height: 1.4;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+  animation: messaggio-entra .22s ease-out;
+}
+
+.messaggio-app::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .2);
+  font-size: .8rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.messaggio-ok {
+  background: var(--verde-scuro);
+}
+
+.messaggio-ok::before {
+  content: "✓";
+}
+
+.messaggio-errore {
+  background: var(--rosso);
+}
+
+.messaggio-errore::before {
+  content: "!";
+}
+
+.messaggio-info {
+  background: #2F3E33;
+}
+
+.messaggio-info::before {
+  content: "i";
+  font-family: Georgia, serif;
+  font-style: italic;
+}
+
+
+/* ---------------------------------------------------------------------
+   18. Effetti al passaggio del mouse (solo dove c'è un mouse)
+   --------------------------------------------------------------------- */
+@media (hover: hover) {
+  a:hover {
+    color: var(--verde);
+  }
+
+  .schede-pc .bottone-scheda:hover {
+    background: rgba(255, 255, 255, .16);
+  }
+
+  .schede-pc .bottone-scheda.attivo:hover {
+    background: var(--bianco);
+  }
+
+  .schede-telefono .bottone-scheda:hover .icona-scheda {
+    background: var(--verde-chiaro);
+  }
+
+  .schede-telefono .bottone-scheda.attivo:hover .icona-scheda {
+    background: var(--verde-tenue);
+  }
+
+  .bottone:hover {
+    background: var(--verde-chiarissimo);
+    border-color: var(--verde-vivo);
+  }
+
+  .bottone-principale:hover {
+    background: var(--verde-scuro);
+    border-color: var(--verde-scuro);
+  }
+
+  .bottone-secondario:hover {
+    background: var(--verde-chiaro);
+    border-color: var(--verde-scuro);
+  }
+
+  .bottone-pericolo:hover {
+    background: #A51F1F;
+    border-color: #A51F1F;
+  }
+
+  .bottone-whatsapp:hover {
+    background: var(--verde-scuro);
+    border-color: var(--verde-scuro);
+    box-shadow: 0 6px 18px rgba(46, 125, 50, .45);
+  }
+
+  .bottone:disabled:hover {
+    background: var(--bianco);
+    border-color: var(--bordo);
+  }
+
+  .bottone-principale:disabled:hover,
+  .bottone-whatsapp:disabled:hover {
+    background: var(--verde);
+    border-color: var(--verde);
+  }
+
+  .filtro:hover,
+  .bottone.filtro:hover {
+    background: var(--verde-chiarissimo);
+    border-color: var(--verde-vivo);
+  }
+
+  .filtro.attivo:hover,
+  .bottone.filtro.attivo:hover {
+    background: var(--verde-scuro);
+    border-color: var(--verde-scuro);
+  }
+
+  button.carta:hover {
+    border-color: var(--verde-vivo);
+  }
+
+  .suggerimento:hover {
+    background: var(--verde-chiarissimo);
+  }
+
+  .suggerimento.attivo:hover {
+    background: var(--verde-chiaro);
+  }
+
+  .casella:hover {
+    color: var(--verde-scuro);
+  }
+
+  .finestra-chiudi:hover {
+    background: var(--verde-chiaro);
+  }
+
+  input:hover,
+  textarea:hover,
+  select:hover {
+    border-color: var(--verde);
+  }
+
+  input:disabled:hover,
+  textarea:disabled:hover,
+  select:disabled:hover {
+    border-color: var(--bordo-campo);
+  }
+
+  .da-confermare:hover,
+  .bottone.da-confermare:hover {
+    background: var(--rosso) !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   19. Mostrare una cosa solo sul telefono o solo sul PC
+   --------------------------------------------------------------------- */
+@media (max-width: 899.98px) {
+  .nascosto-telefono {
+    display: none !important;
+  }
+}
+
+@media (min-width: 900px) {
+  .nascosto-pc {
+    display: none !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   20. PC (da 900px in su)
+   --------------------------------------------------------------------- */
+@media (min-width: 900px) {
+  .testata {
+    min-height: 68px;
+    padding-left: max(24px, calc((100% - 1000px) / 2 + 24px));
+    padding-right: max(24px, calc((100% - 1000px) / 2 + 24px));
+  }
+
+  .testata-nome {
+    font-size: 1.25rem;
+  }
+
+  .schede-pc {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex: none;
+  }
+
+  .schede-telefono {
+    display: none;
+  }
+
+  .contenuto {
+    padding: 28px 24px 56px;
+  }
+
+  .titolo-scheda {
+    font-size: 1.6rem;
+  }
+
+  /* sul PC la ricerca sta nella stessa riga del titolo */
+  .barra-strumenti > .campo-cerca {
+    order: 0;
+    flex: 0 1 320px;
+  }
+
+  .filtri {
+    flex-wrap: wrap;
+    overflow: visible;
+  }
+
+  .filtro,
+  .bottone.filtro {
+    min-height: 38px;
+  }
+
+  .riga-bottoni > .bottone {
+    flex: 0 0 auto;
+  }
+
+  .carta {
+    padding: 18px 20px;
+  }
+
+  .sezione {
+    padding: 22px 24px;
+  }
+
+  /* la finestra al centro dello schermo */
+  .finestra-sfondo {
+    align-items: center;
+    padding: 32px;
+  }
+
+  .finestra {
+    width: min(680px, 100%);
+    height: auto;
+    max-height: calc(100vh - 64px);
+    max-height: calc(100dvh - 64px);
+    border-radius: 18px;
+    animation-name: finestra-compare;
+  }
+
+  .finestra-testata {
+    padding: 14px 14px 14px 24px;
+  }
+
+  .finestra-corpo {
+    padding: 20px 24px 24px;
+  }
+
+  .messaggi-app {
+    bottom: 24px;
+  }
+
+  #app[hidden] ~ .messaggi-app {
+    bottom: 24px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   21. Schermi touch: i bottoni piccoli restano facili da toccare
+   --------------------------------------------------------------------- */
+@media (max-width: 899.98px), (pointer: coarse) {
+  .bottone-piccolo {
+    min-height: 44px;
+    padding: 8px 14px;
+  }
+
+  .filtro,
+  .bottone.filtro {
+    min-height: 44px;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   22. Animazioni
+   --------------------------------------------------------------------- */
+@keyframes compare-dal-basso {
+  from { opacity: 0; transform: translateY(6px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes sfondo-compare {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes finestra-sale {
+  from { transform: translateY(40px); opacity: .6; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes finestra-compare {
+  from { transform: translateY(10px) scale(.98); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes messaggio-entra {
+  from { transform: translateY(10px); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+@keyframes conferma-pulsa {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(198, 40, 40, .45); }
+  50%      { box-shadow: 0 0 0 6px rgba(198, 40, 40, 0); }
+}
+
+/* chi ha chiesto meno movimento nelle impostazioni del sistema */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+
+/* ---------------------------------------------------------------------
+   23. Stampa: solo il contenuto, senza testata, schede e bottoni
+   --------------------------------------------------------------------- */
+@media print {
+  .testata,
+  .schede-pc,
+  .schede-telefono,
+  .messaggi-app,
+  .bottone,
+  .carta-azioni,
+  .riga-bottoni,
+  .filtri,
+  .campo-cerca,
+  .finestra-chiudi {
+    display: none !important;
+  }
+
+  body {
+    background: #FFFFFF;
+  }
+
+  .contenuto {
+    max-width: none;
+    padding: 0;
+  }
+
+  .carta,
+  .sezione {
+    box-shadow: none;
+    break-inside: avoid;
+  }
+
+  .finestra-sfondo {
+    position: static;
+    background: none;
+    padding: 0;
+  }
+
+  .finestra {
+    height: auto;
+    max-height: none;
+    box-shadow: none;
+  }
+
+  .finestra-corpo {
+    overflow: visible;
+  }
+}
+
+
+/* =====================================================================
+   24. Aggiunte fatte unendo i pezzi (classi usate dagli altri file)
+   ===================================================================== */
+
+/* codice segreto da copiare a mano quando si attiva l'Authenticator */
+.accesso-segreto {
+  display: block;
+  margin: 8px 0 16px;
+  padding: 10px 12px;
+  border: 1px dashed var(--bordo-campo);
+  border-radius: 8px;
+  background: var(--verde-chiarissimo);
+  font-family: var(--caratteri-fissi);
+  font-size: 1rem;
+  letter-spacing: .06em;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* Impostazioni → I tuoi messaggi: le righe dei modelli dentro la carta del tipo */
+.messaggi-tipo {
+  margin-bottom: 14px;
+}
+
+.messaggi-modello {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  padding: 10px 0;
+  border-top: 1px solid var(--bordo);
+}
+
+/* titolo "Anteprima" scritto come paragrafo, fuori da una label */
+p.campo-etichetta {
+  margin: 14px 0 6px;
+}
+
+/* riquadro "Condividi / Scarica l'immagine" in basso, tra i messaggi dell'app */
+.messaggi-app .messaggio-con-azioni {
+  width: 100%;
+  pointer-events: auto;
+  box-shadow: var(--ombra-forte);
+}

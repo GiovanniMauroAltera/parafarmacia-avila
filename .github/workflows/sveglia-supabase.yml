@@ -1,0 +1,35 @@
+# Supabase gratuito mette in pausa i progetti fermi da una settimana
+# (per esempio se il negozio resta chiuso per le ferie).
+# Ogni 3 giorni questo controllo chiama la funzione sveglia() del database,
+# che non legge niente e risponde solo 'ok'.
+name: Tieni sveglio Supabase
+
+on:
+  schedule:
+    - cron: "17 6 */3 * *"
+  workflow_dispatch:
+
+# Questo lavoro non deve toccare il repository
+permissions: {}
+
+env:
+  # DA RIEMPIRE ALLA PUBBLICAZIONE: l'indirizzo del progetto Supabase,
+  # per esempio https://abcdefghijklmnop.supabase.co (senza / in fondo).
+  INDIRIZZO_SUPABASE: "https://DA-RIEMPIRE.supabase.co"
+  # DA RIEMPIRE ALLA PUBBLICAZIONE: la chiave PUBBLICA (sb_publishable_...),
+  # la stessa di configurazione.js. MAI la chiave segreta.
+  CHIAVE_PUBBLICA: "sb_publishable_DA_RIEMPIRE"
+
+jobs:
+  sveglia:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Chiama sveglia()
+        run: |
+          codice=$(curl -s -o /dev/null -w "%{http_code}" -X POST \
+            "$INDIRIZZO_SUPABASE/rest/v1/rpc/sveglia" \
+            -H "apikey: $CHIAVE_PUBBLICA" \
+            -H "Content-Type: application/json" \
+            -d '{}')
+          echo "Supabase ha risposto $codice"
+          test "$codice" = "200"

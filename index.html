@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' http://127.0.0.1:8768 https://*.supabase.co; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'; manifest-src 'self'; worker-src 'self'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="color-scheme" content="light only">
+  <meta name="theme-color" content="#2E7D32">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="format-detection" content="telephone=no">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Àvila">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <title>Parafarmacia Àvila</title>
+  <link rel="icon" href="favicon.ico?v=1" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="icona.svg?v=1" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="icona-maskable-512.png?v=1">
+  <link rel="manifest" href="manifest.json?v=1">
+  <link rel="stylesheet" href="stile.css?v=1">
+</head>
+<body class="non-verificato">
+
+  <!-- Schermata di accesso: accesso.js disegna i moduli dentro #accesso-contenuto -->
+  <div id="schermata-accesso" hidden>
+    <div class="accesso-scatola">
+      <img src="icona.svg" alt="" class="accesso-logo">
+      <h1 class="accesso-titolo">Parafarmacia Àvila</h1>
+      <div id="accesso-contenuto"></div>
+    </div>
+  </div>
+
+  <!-- L'app vera e propria, visibile solo dopo l'accesso -->
+  <div id="app" hidden>
+    <header class="testata">
+      <div class="testata-nome" id="testata-nome-negozio"></div>
+      <nav class="schede-pc" aria-label="Schede dell'app">
+        <button type="button" class="bottone-scheda" data-scheda="ordini"><span class="icona-scheda" aria-hidden="true">📦</span><span class="testo-scheda">Ordini</span></button>
+        <button type="button" class="bottone-scheda" data-scheda="clienti"><span class="icona-scheda" aria-hidden="true">👥</span><span class="testo-scheda">Clienti</span></button>
+        <button type="button" class="bottone-scheda" data-scheda="avvisi"><span class="icona-scheda" aria-hidden="true">📣</span><span class="testo-scheda">Avvisi</span></button>
+        <button type="button" class="bottone-scheda" data-scheda="impostazioni"><span class="icona-scheda" aria-hidden="true">⚙️</span><span class="testo-scheda">Impostazioni</span></button>
+      </nav>
+    </header>
+
+    <main class="contenuto">
+      <section id="scheda-ordini" class="scheda" aria-label="Ordini" hidden></section>
+      <section id="scheda-clienti" class="scheda" aria-label="Clienti" hidden></section>
+      <section id="scheda-avvisi" class="scheda" aria-label="Avvisi" hidden></section>
+      <section id="scheda-impostazioni" class="scheda" aria-label="Impostazioni" hidden></section>
+    </main>
+
+    <nav class="schede-telefono" aria-label="Schede dell'app">
+      <button type="button" class="bottone-scheda" data-scheda="ordini"><span class="icona-scheda" aria-hidden="true">📦</span><span class="testo-scheda">Ordini</span></button>
+      <button type="button" class="bottone-scheda" data-scheda="clienti"><span class="icona-scheda" aria-hidden="true">👥</span><span class="testo-scheda">Clienti</span></button>
+      <button type="button" class="bottone-scheda" data-scheda="avvisi"><span class="icona-scheda" aria-hidden="true">📣</span><span class="testo-scheda">Avvisi</span></button>
+      <button type="button" class="bottone-scheda" data-scheda="impostazioni"><span class="icona-scheda" aria-hidden="true">⚙️</span><span class="testo-scheda">Impostazioni</span></button>
+    </nav>
+  </div>
+
+  <!-- Finestra (apriFinestra / chiudiFinestra in comune.js) -->
+  <div id="finestra-sfondo" class="finestra-sfondo" hidden>
+    <div class="finestra" role="dialog" aria-modal="true" aria-labelledby="finestra-titolo">
+      <div class="finestra-testata">
+        <h2 id="finestra-titolo"></h2>
+        <button type="button" id="finestra-chiudi" class="finestra-chiudi" aria-label="Chiudi">✕</button>
+      </div>
+      <div id="finestra-corpo" class="finestra-corpo"></div>
+    </div>
+  </div>
+
+  <!-- Messaggi brevi in basso (mostraMessaggio in comune.js) -->
+  <div id="messaggi-app" class="messaggi-app" aria-live="polite"></div>
+
+  <!-- Script: l'ordine conta (vedi accordi.md, punto 2). accesso.js va per ultimo. -->
+  <script src="supabase-2.120.0.js" integrity="sha384-52qrr4g2otI6DO3GY9aVkrMvpcIQmZsUFXzMF3SqV/x7cWDxfdXmNBaNj1lio1MV"></script>
+  <script src="configurazione.js?v=1"></script>
+  <script src="comune.js?v=1"></script>
+  <script src="ricerca_prodotti.js?v=1"></script>
+  <script src="immagini.js?v=1"></script>
+  <script src="messaggi.js?v=1"></script>
+  <script src="ordini.js?v=1"></script>
+  <script src="clienti.js?v=1"></script>
+  <script src="avvisi.js?v=1"></script>
+  <script src="impostazioni.js?v=1"></script>
+  <script src="accesso.js?v=1"></script>
+</body>
+</html>

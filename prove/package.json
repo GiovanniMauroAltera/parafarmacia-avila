@@ -1,0 +1,12 @@
+{
+  "name": "prove-parafarmacia",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prove del database della parafarmacia con PGlite (un Postgres che gira dentro Node)",
+  "scripts": {
+    "prove": "node prove_database.js"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "0.4.6"
+  }
+}

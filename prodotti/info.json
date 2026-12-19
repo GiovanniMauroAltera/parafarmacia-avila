@@ -1,0 +1,17 @@
+{
+  "aggiornato": "2026-12-19",
+  "fonti": [
+    {
+      "nome": "AIFA – Anagrafica dei farmaci (solo senza obbligo di ricetta)",
+      "licenza": "CC BY 4.0",
+      "link": "https://www.aifa.gov.it/open-data",
+      "quanti": 5873
+    },
+    {
+      "nome": "Ministero della Salute – Dispositivi medici (solo da banco)",
+      "licenza": "IODL 2.0",
+      "link": "https://www.dati.salute.gov.it/it/dataset/dispositivi-medici/",
+      "quanti": 39542
+    }
+  ]
+}

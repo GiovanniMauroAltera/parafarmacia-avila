@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light only">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; connect-src 'none'; font-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <title>Informativa privacy per i clienti</title>
+  <link rel="icon" href="icona.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="stampa.css?v=1">
+</head>
+<body>
+  <!-- Parte solo a schermo: avvertenza, modulo e bottoni. In stampa sparisce. -->
+  <div class="barra-schermo solo-schermo">
+    <h1>Informativa privacy per i clienti</h1>
+    <p class="riquadro-attenzione">Testo di esempio preparato con l'app: prima di usarlo fallo controllare (per esempio dal commercialista o dall'associazione di categoria) e completa indirizzo e partita IVA.</p>
+    <p>Escono due pagine: l'informativa da tenere al banco e il modulo di consenso da far firmare (due copie per foglio, da tagliare). I dati che lasci vuoti diventano una riga da riempire a penna.</p>
+    <p id="privacy-mancano" class="riquadro-info" hidden></p>
+
+    <form id="privacy-modulo" class="modulo" novalidate>
+      <h2>Dati del negozio</h2>
+      <div class="campi">
+        <label class="campo">
+          <span class="campo-etichetta">Nome del negozio</span>
+          <input id="privacy-campo-nome" type="text" maxlength="80" autocomplete="organization">
+          <span id="privacy-errore-nome" class="campo-errore" hidden></span>
+        </label>
+        <label class="campo">
+          <span class="campo-etichetta">Telefono del negozio</span>
+          <input id="privacy-campo-telefono" type="tel" inputmode="tel" maxlength="25" autocomplete="tel">
+          <span class="campo-aiuto">Con il prefisso, per esempio +39 333 123 4567</span>
+          <span id="privacy-errore-telefono" class="campo-errore" hidden></span>
+        </label>
+        <label class="campo">
+          <span class="campo-etichetta">Indirizzo (facoltativo)</span>
+          <input id="privacy-campo-indirizzo" type="text" maxlength="150" autocomplete="street-address">
+          <span class="campo-aiuto">Per esempio: Via Roma 1, 00100 Roma</span>
+          <span id="privacy-errore-indirizzo" class="campo-errore" hidden></span>
+        </label>
+        <label class="campo">
+          <span class="campo-etichetta">Partita IVA (facoltativa)</span>
+          <input id="privacy-campo-piva" type="text" inputmode="numeric" maxlength="16">
+          <span class="campo-aiuto">11 cifre</span>
+          <span id="privacy-errore-piva" class="campo-errore" hidden></span>
+        </label>
+        <label class="campo">
+          <span class="campo-etichetta">Dopo quanti mesi senza ordini si cancellano i dati</span>
+          <input id="privacy-campo-mesi" type="number" inputmode="numeric" min="6" max="120" step="1">
+          <span class="campo-aiuto">Lo stesso numero che hai nell'app, in Impostazioni → Conservazione dei dati (di solito 24)</span>
+          <span id="privacy-errore-mesi" class="campo-errore" hidden></span>
+        </label>
+      </div>
+      <div class="riga-bottoni">
+        <button type="submit" class="bottone bottone-secondario">Aggiorna il testo</button>
+        <button type="button" id="privacy-stampa" class="bottone bottone-principale">🖨️ Stampa</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Pagina 1: l'informativa -->
+  <main class="foglio foglio-informativa">
+    <header class="informativa-testata">
+      <h1>Informativa sulla privacy per i clienti</h1>
+      <p class="informativa-sotto">Avvisi degli ordini e messaggi su WhatsApp · art. 13 del Regolamento UE 2016/679 (GDPR)</p>
+    </header>
+
+    <div class="informativa-corpo">
+      <section>
+        <h2>1. Chi tratta i tuoi dati</h2>
+        <p>Il titolare del trattamento è <strong class="privacy-negozio"></strong>, con sede in <span class="privacy-indirizzo"></span>, partita IVA <span class="privacy-piva"></span>. Telefono e WhatsApp: <span class="privacy-telefono"></span>.</p>
+      </section>
+
+      <section>
+        <h2>2. Quali dati usiamo</h2>
+        <ul>
+          <li>il tuo nome e, se ce lo dai, il cognome;</li>
+          <li>il tuo numero di telefono;</li>
+          <li>i tuoi ordini: quale prodotto, quanti pezzi, le date e se è arrivato o ritirato. <strong>Da un ordine si può capire qualcosa sulla tua salute</strong>: per questo li trattiamo con un'attenzione in più;</li>
+          <li>eventuali note utili per gli ordini (per esempio "passa di pomeriggio").</li>
+        </ul>
+        <p>Non ti chiediamo altri dati.</p>
+      </section>
+
+      <section>
+        <h2>3. Perché li usiamo</h2>
+        <ol>
+          <li>Per <strong>avvisarti quando arriva un prodotto che hai ordinato</strong>.</li>
+          <li><strong>Solo se ci dici di sì</strong>: per mandarti su WhatsApp le nostre offerte, le chiusure straordinarie e le novità del negozio.</li>
+        </ol>
+        <p>Non facciamo profilazione e nessuna decisione viene presa in automatico da un computer.</p>
+      </section>
+
+      <section>
+        <h2>4. Su quale base</h2>
+        <ul>
+          <li><strong>Avviso dell'ordine</strong>: è un servizio che ci chiedi tu quando ordini (art. 6.1.b GDPR). Siccome gli ordini possono riguardare la salute, lo facciamo con il tuo consenso esplicito (art. 9.2.a), che ci dai quando lasci il numero per l'avviso.</li>
+          <li><strong>Offerte, chiusure e novità</strong>: con il tuo consenso (art. 6.1.a), che è facoltativo. Vale come consenso anche il messaggio "vorrei ricevere i vostri avvisi" che ci mandi dal codice QR del cartello.</li>
+          <li>Puoi <strong>ritirare il consenso in ogni momento</strong>, scrivendo STOP su WhatsApp o dicendolo al banco. Non ha nessuna conseguenza sui tuoi ordini: puoi continuare a ordinare come sempre.</li>
+          <li>Lasciare il numero non è obbligatorio: senza numero l'ordine si fa lo stesso, ma non possiamo avvisarti e passi tu a chiedere.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>5. Come li usiamo</h2>
+        <ul>
+          <li>I messaggi li manda <strong>a mano la titolare</strong>, con WhatsApp, dal telefono o dal computer del negozio. Non ci sono invii automatici.</li>
+          <li>I dati sono conservati in un <strong>archivio protetto</strong>: per entrare servono una password e un codice che cambia ogni 30 secondi (accesso in due passaggi). L'archivio è fornito da Supabase, su server nell'Unione Europea.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>6. Chi vede i tuoi dati</h2>
+        <ul>
+          <li>Solo la titolare del negozio.</li>
+          <li>Supabase conserva i dati per conto nostro (è responsabile del trattamento) e non li usa per altro.</li>
+          <li>WhatsApp (Meta) riceve i messaggi che ti mandiamo, come per qualunque chat, secondo le sue regole sulla privacy.</li>
+          <li>Non vendiamo i tuoi dati e non li diamo a nessun altro.</li>
+          <li>Supabase e Meta possono servirsi anche di fornitori fuori dall'Unione Europea: in quel caso valgono le garanzie previste dal GDPR (per esempio le clausole contrattuali standard approvate dalla Commissione europea).</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>7. Per quanto tempo li teniamo</h2>
+        <ul>
+          <li>Se non fai ordini per <strong><span class="privacy-mesi"></span> mesi</strong>, i tuoi dati e i tuoi ordini vengono <strong>cancellati in automatico</strong>.</li>
+          <li>Se ce lo chiedi, li cancelliamo <strong>subito</strong>.</li>
+          <li>I messaggi già mandati restano nella chat WhatsApp del negozio: se vuoi, cancelliamo anche quella.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>8. I tuoi diritti</h2>
+        <p>Puoi chiedere in ogni momento di:</p>
+        <ul>
+          <li>vedere i tuoi dati e averne una copia;</li>
+          <li>correggerli o completarli;</li>
+          <li>cancellarli;</li>
+          <li>limitarne l'uso oppure opporti;</li>
+          <li>ritirare il consenso.</li>
+        </ul>
+        <p>Se pensi che i tuoi dati non siano trattati bene, puoi fare reclamo al Garante per la protezione dei dati personali: <strong>www.garanteprivacy.it</strong>.</p>
+      </section>
+
+      <section>
+        <h2>9. Come chiederlo</h2>
+        <p>Al banco, oppure al numero del negozio <strong class="privacy-telefono"></strong>, anche su WhatsApp. Ti rispondiamo il prima possibile e al massimo entro un mese.</p>
+      </section>
+    </div>
+
+    <p class="informativa-piede"><span class="privacy-negozio"></span> · Informativa aggiornata il <span id="privacy-data"></span></p>
+  </main>
+
+  <!-- Pagina 2: il modulo di consenso, due copie da tagliare -->
+  <div class="foglio foglio-consenso salto-pagina">
+    <div id="privacy-consenso" class="consenso-modulo">
+      <p class="consenso-testata">Avvisi su WhatsApp</p>
+      <p class="consenso-sotto"><span class="privacy-negozio"></span> · telefono <span class="privacy-telefono"></span></p>
+
+      <div class="consenso-riga">
+        <span class="consenso-riga-etichetta">Nome e cognome</span>
+        <span class="consenso-linea"></span>
+      </div>
+      <div class="consenso-riga">
+        <span class="consenso-riga-etichetta">Telefono (WhatsApp)</span>
+        <span class="consenso-linea"></span>
+      </div>
+
+      <p class="consenso-testo">Ho letto l'informativa sulla privacy. Chiedo di essere avvisato/a su WhatsApp quando arriva un prodotto che ho ordinato, e acconsento all'uso dei dati dei miei ordini (che possono riguardare la salute) solo per questo.</p>
+
+      <div class="consenso-casella">
+        <span class="consenso-quadratino"></span>
+        <span class="consenso-casella-testo">
+          <strong>Sì, voglio ricevere avvisi e offerte su WhatsApp</strong>
+          offerte, chiusure straordinarie e novità del negozio (facoltativo)
+        </span>
+      </div>
+
+      <p class="consenso-piccolo">Puoi cambiare idea quando vuoi: scrivi STOP su WhatsApp o dillo al banco. Se non spunti la casella, ti scriviamo solo per i tuoi ordini.</p>
+
+      <div class="consenso-firme">
+        <div class="consenso-riga">
+          <span class="consenso-riga-etichetta">Data</span>
+          <span class="consenso-linea"></span>
+        </div>
+        <div class="consenso-riga">
+          <span class="consenso-riga-etichetta">Firma</span>
+          <span class="consenso-linea"></span>
+        </div>
+      </div>
+    </div>
+
+    <div class="consenso-taglio"><span>✂ taglia qui</span></div>
+
+    <div id="privacy-seconda-copia"></div>
+  </div>
+
+  <script src="privacy.js?v=1"></script>
+</body>
+</html>
