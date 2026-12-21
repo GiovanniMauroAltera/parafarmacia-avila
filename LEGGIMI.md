@@ -198,7 +198,7 @@ Da **Impostazioni → Per il bancone**:
 |---|---|
 | `index.html` | la pagina dell'app (struttura, CSP, ordine degli script) |
 | `stile.css` | la grafica dell'app, bianco e verde erba |
-| `manifest.json`, `icona.svg`, `icona-*.png`, `favicon.ico` | per installare l'app sul telefono e sul PC |
+| `manifest.json`, `logo.png`, `icona-*.png`, `favicon.ico` | il logo della parafarmacia e le icone per installare l'app sul telefono e sul PC |
 | `configurazione.js` | indirizzo di Supabase, chiave pubblica e indirizzo del sito |
 | `comune.js` | funzioni comuni: elementi della pagina, telefoni, date, link WhatsApp, doppio tocco, aggiornamenti |
 | `accesso.js` | accesso, codice a 6 cifre, "Esci da tutti i dispositivi", avvio dell'app |

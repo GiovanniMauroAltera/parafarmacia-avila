@@ -596,3 +596,31 @@ body {
     break-inside: avoid;
   }
 }
+
+/* ---------------------------------------------------------------
+   Logo della parafarmacia (cartello e informativa)
+   --------------------------------------------------------------- */
+
+.cartello-testata {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6mm;
+}
+
+.cartello-logo {
+  flex: none;
+  width: 46mm;
+  height: auto;
+}
+
+.informativa-testata {
+  overflow: hidden;
+}
+
+.informativa-logo {
+  float: right;
+  width: 34mm;
+  height: auto;
+  margin: 0 0 2mm 5mm;
+}

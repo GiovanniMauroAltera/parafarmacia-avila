@@ -223,10 +223,10 @@ button {
 
 .accesso-logo {
   display: block;
-  width: 76px;
-  height: 76px;
+  width: 240px;
+  max-width: 100%;
+  height: auto;
   margin: 0 auto 14px;
-  filter: drop-shadow(0 6px 14px rgba(46, 125, 50, .28));
 }
 
 .accesso-titolo {
@@ -302,12 +302,10 @@ input[autocomplete="one-time-code"] {
   content: "";
   display: inline-block;
   vertical-align: top;
-  width: 34px;
+  width: 49px;
   height: 34px;
   margin-right: 10px;
-  border-radius: 9px;
-  background: url("icona.svg") center / contain no-repeat;
-  box-shadow: 0 0 0 2px rgba(255, 255, 255, .75);
+  background: url("logo.png?v=2") center / contain no-repeat;
 }
 
 .testata :focus-visible {
