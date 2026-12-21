@@ -331,7 +331,7 @@ async function provaStruttura() {
   var imp = await admin("select * from public.impostazioni");
   controlla("c'è una sola riga di impostazioni con id 1", imp.length === 1 && imp[0].id === 1);
   controlla("impostazioni con i valori di partenza",
-    imp[0].nome_negozio === "Parafarmacia Àvila" && imp[0].mesi_conservazione === 24 && imp[0].limite_giornaliero === 40 &&
+    imp[0].nome_negozio === "Parafarmacia Ávila" && imp[0].mesi_conservazione === 24 && imp[0].limite_giornaliero === 40 &&
     imp[0].whatsapp_pc === "web" && imp[0].frase_salva_attiva === true &&
     imp[0].frase_salva_numero === "Salvi questo numero in rubrica per ricevere i nostri avvisi." &&
     imp[0].frase_stop === "Per non ricevere più questi messaggi risponda STOP.");

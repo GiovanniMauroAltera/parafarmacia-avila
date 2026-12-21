@@ -1,4 +1,4 @@
-# Parafarmacia Àvila
+# Parafarmacia Ávila
 
 L'app per segnare le ordinazioni dei clienti e avvisarli su WhatsApp quando arriva il prodotto.
 Serve anche a mandare offerte, chiusure e novità, sempre come chat personali: un cliente alla volta, niente liste broadcast.

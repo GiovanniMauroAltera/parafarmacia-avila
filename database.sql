@@ -48,7 +48,7 @@ create table if not exists public.staff (
 -- Le impostazioni: una sola riga, con id = 1
 create table if not exists public.impostazioni (
   id int primary key default 1,
-  nome_negozio text not null default 'Parafarmacia Àvila',
+  nome_negozio text not null default 'Parafarmacia Ávila',
   numero_whatsapp text not null default '',
   orari text not null default '',
   mesi_conservazione int not null default 24,
