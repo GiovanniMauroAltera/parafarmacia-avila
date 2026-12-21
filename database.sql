@@ -122,7 +122,7 @@ create table if not exists public.tipi_messaggio (
   ordine int not null default 100,             -- posizione negli elenchi
   creato timestamptz not null default now(),
   constraint tipi_nome_valido check (char_length(nome) between 1 and 60 and btrim(nome) <> ''),
-  constraint tipi_chiave_valida check (chiave is null or chiave in ('ordine_arrivato', 'offerta', 'chiusura', 'altro')),
+  constraint tipi_chiave_valida check (chiave is null or chiave in ('ordine_arrivato', 'offerta', 'giornata', 'chiusura', 'altro')),
   -- di base se e solo se ha una chiave: così dall'app non si può creare un tipo "di base"
   constraint tipi_di_base_con_chiave check (di_base = (chiave is not null)),
   constraint tipi_destinatari_validi check (destinatari in ('singolo', 'consenso', 'consenso_e_ordini', 'scelta')),
@@ -1057,7 +1057,16 @@ grant execute on function public.copia_di_tutto() to authenticated;
 -- La riga delle impostazioni (con i valori di partenza)
 insert into public.impostazioni (id) values (1) on conflict do nothing;
 
--- I 4 tipi di base e i loro modelli. I modelli si inseriscono solo
+-- Il tipo di base "Giornata speciale" è stato aggiunto dopo: su un database
+-- già creato bisogna allargare il controllo sulle chiavi ammesse
+-- e far posto nell'ordine (Chiusura passa a 4, Altro a 5).
+alter table public.tipi_messaggio drop constraint if exists tipi_chiave_valida;
+alter table public.tipi_messaggio add constraint tipi_chiave_valida
+  check (chiave is null or chiave in ('ordine_arrivato', 'offerta', 'giornata', 'chiusura', 'altro'));
+update public.tipi_messaggio set ordine = 4 where chiave = 'chiusura' and ordine = 3;
+update public.tipi_messaggio set ordine = 5 where chiave = 'altro' and ordine = 4;
+
+-- I 5 tipi di base e i loro modelli. I modelli si inseriscono solo
 -- quando il tipo viene creato adesso: se la proprietaria li ha
 -- cancellati, rilanciando il file non tornano.
 do $$
@@ -1083,8 +1092,21 @@ begin
       (nuovo_tipo, 'Nuove offerte', 'Buongiorno {nome}, alla {negozio} ci sono nuove offerte! Le trova nell''immagine. La aspettiamo!', true);
   end if;
 
+  -- Giornate gratuite in negozio (udito, pelle...): sono pubblicità,
+  -- quindi solo a chi ha detto sì
   insert into public.tipi_messaggio (nome, chiave, di_base, destinatari, ordine)
-  values ('Chiusura', 'chiusura', true, 'consenso_e_ordini', 3)
+  values ('Giornata speciale', 'giornata', true, 'consenso', 3)
+  on conflict do nothing
+  returning id into nuovo_tipo;
+  if nuovo_tipo is not null then
+    insert into public.modelli (tipo_id, nome, testo, preferito) values
+      (nuovo_tipo, 'Giornata speciale', 'Buongiorno {nome}, {data} alla {negozio} c''è una giornata speciale gratuita! Trova tutte le informazioni nell''immagine. I posti sono limitati: per prenotare risponda a questo messaggio o passi in negozio.', true),
+      (nuovo_tipo, 'Controllo dell''udito', 'Buongiorno {nome}, {data} alla {negozio} può fare un controllo gratuito dell''udito. I posti sono limitati: per prenotare risponda a questo messaggio o passi in negozio.', false),
+      (nuovo_tipo, 'Analisi della pelle', 'Buongiorno {nome}, {data} alla {negozio} c''è una giornata gratuita di analisi della pelle, con consigli su misura per lei. I posti sono limitati: per prenotare risponda a questo messaggio o passi in negozio.', false);
+  end if;
+
+  insert into public.tipi_messaggio (nome, chiave, di_base, destinatari, ordine)
+  values ('Chiusura', 'chiusura', true, 'consenso_e_ordini', 4)
   on conflict do nothing
   returning id into nuovo_tipo;
   if nuovo_tipo is not null then
@@ -1093,7 +1115,7 @@ begin
   end if;
 
   insert into public.tipi_messaggio (nome, chiave, di_base, destinatari, ordine)
-  values ('Altro', 'altro', true, 'consenso', 4)
+  values ('Altro', 'altro', true, 'consenso', 5)
   on conflict do nothing
   returning id into nuovo_tipo;
   if nuovo_tipo is not null then

@@ -84,7 +84,7 @@ In cima alla scheda ci sono i filtri per vedere solo gli ordini in attesa, quell
 
 **Preparare un avviso**
 1. Premi **"Nuovo avviso"**.
-2. Scegli il **tipo**: Offerta, Chiusura, Altro, oppure uno dei tipi che hai creato tu (per esempio "Auguri di Natale").
+2. Scegli il **tipo**: Offerta, Giornata speciale (per esempio il controllo gratuito dell'udito o l'analisi della pelle: c'è già il messaggio pronto, con la data da scegliere e il volantino come immagine), Chiusura, Altro, oppure uno dei tipi che hai creato tu (per esempio "Auguri di Natale").
 3. Scegli uno dei tuoi **messaggi** di quel tipo, oppure scrivilo al momento.
 4. Se vuoi, aggiungi un'**immagine**, per esempio la foto delle offerte della settimana o il volantino di una giornata. Se la vuoi riusare, salvala come modello.
 5. Se il testo contiene la **data** (per esempio "resterà chiusa {data}"), scegli il giorno.
@@ -109,7 +109,7 @@ Dopo **40 messaggi nello stesso giorno** l'app ti consiglia di continuare il gio
 - **WhatsApp sul PC**: scegli se aprire **WhatsApp Web** (nel browser) oppure l'app **WhatsApp Desktop**, se l'hai installata. Sul telefono si apre sempre l'app WhatsApp.
 - **Messaggi**: qui decidi tu tutti i testi.
   - Per ogni tipo puoi **aggiungere, modificare ed eliminare** i messaggi, e segnarne uno come **preferito** (è quello già scelto quando avvisi).
-  - Puoi creare **tipi nuovi** (per esempio "Nuovo arrivo" o "Giornata della prevenzione") e scegliere chi li riceve. I quattro tipi di base (Ordine arrivato, Offerta, Chiusura, Altro) non si cancellano.
+  - Puoi creare **tipi nuovi** (per esempio "Nuovo arrivo" o "Giornata della prevenzione") e scegliere chi li riceve. I cinque tipi di base (Ordine arrivato, Offerta, Giornata speciale, Chiusura, Altro) non si cancellano.
   - Con i bottoni **"+ nome del cliente"**, **"+ nome del negozio"**, **"+ data"** e **"+ orari"** inserisci dei pezzi che l'app riempie da sola. Nel testo si vedono come `{nome}`, `{negozio}`, `{data}` e `{orari}`.
   - C'è anche **"+ prodotto"**, ma ricordati dell'avviso sulla notifica a telefono bloccato.
   - A ogni messaggio puoi attaccare un'**immagine** fissa (per esempio il logo).

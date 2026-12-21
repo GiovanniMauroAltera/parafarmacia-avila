@@ -309,15 +309,15 @@ async function provaStruttura() {
   for (var y = 0; y < tipi.length; y++) {
     tipiTesto = tipiTesto + tipi[y].chiave + "/" + tipi[y].nome + "/" + tipi[y].destinatari + "/" + tipi[y].ordine + "/" + tipi[y].di_base + ";";
   }
-  controlla("i 4 tipi di base ci sono, giusti",
+  controlla("i 5 tipi di base ci sono, giusti",
     tipiTesto === "ordine_arrivato/Ordine arrivato/singolo/1/true;offerta/Offerta/consenso/2/true;" +
-    "chiusura/Chiusura/consenso_e_ordini/3/true;altro/Altro/consenso/4/true;", tipiTesto);
+    "giornata/Giornata speciale/consenso/3/true;chiusura/Chiusura/consenso_e_ordini/4/true;altro/Altro/consenso/5/true;", tipiTesto);
   var modelli = await valoreAdmin("select count(*)::int as v from public.modelli");
-  controlla("ci sono i 5 modelli di partenza", modelli === 5, modelli);
+  controlla("ci sono gli 8 modelli di partenza", modelli === 8, modelli);
   var preferiti = await admin(
     "select t.chiave, count(*) filter (where m.preferito)::int as quanti from public.tipi_messaggio t " +
     "join public.modelli m on m.tipo_id = t.id group by t.chiave");
-  var tuttiUno = preferiti.length === 4;
+  var tuttiUno = preferiti.length === 5;
   for (var z = 0; z < preferiti.length; z++) {
     if (preferiti[z].quanti !== 1) {
       tuttiUno = false;
@@ -508,7 +508,7 @@ async function provaPreferitiETipi() {
   r = await come(PROPRIETARIA, "delete from public.modelli where nome = 'Terzo'");
   await come(PROPRIETARIA, "update public.modelli set preferito = true where nome = 'Avviso completo'");
 
-  var chiavi = ["ordine_arrivato", "offerta", "chiusura", "altro"];
+  var chiavi = ["ordine_arrivato", "offerta", "giornata", "chiusura", "altro"];
   for (var i = 0; i < chiavi.length; i++) {
     r = await come(PROPRIETARIA, "delete from public.tipi_messaggio where chiave = $1", [chiavi[i]]);
     deveFallire("il tipo di base '" + chiavi[i] + "' non si cancella", r, "non si può cancellare");
@@ -1014,7 +1014,7 @@ async function provaSecondoCaricamento() {
   var modelliDopo = await valoreAdmin("select string_agg(nome, ',' order by nome) as v from public.modelli");
   controlla("un modello di partenza cancellato non torna", modelliPrima === modelliDopo, modelliDopo);
   var tipi = await valoreAdmin("select count(*)::int as v from public.tipi_messaggio where di_base");
-  controlla("i tipi di base restano 4", tipi === 4, tipi);
+  controlla("i tipi di base restano 5", tipi === 5, tipi);
   var regole = await valoreAdmin(
     "select count(*)::int as v from pg_policies where (schemaname = 'public') or (schemaname = 'storage' and policyname like 'immagini_staff_%')");
   controlla("le regole sono ancora tutte (10 + 4)", regole === 14, regole);

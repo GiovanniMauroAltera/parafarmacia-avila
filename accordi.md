@@ -216,7 +216,7 @@ Postgres di Supabase, schema `public`. Tutti gli `id` sono `uuid default gen_ran
 **tipi_messaggio**
 - `id`
 - `nome text not null unique` (1–60)
-- `chiave text unique`: `'ordine_arrivato'`, `'offerta'`, `'chiusura'` o `'altro'` per i tipi di base, null per quelli creati da lei
+- `chiave text unique`: `'ordine_arrivato'`, `'offerta'`, `'giornata'` (aggiunta il 21/12), `'chiusura'` o `'altro'` per i tipi di base, null per quelli creati da lei
 - `di_base boolean` default false: i tipi di base **non si cancellano**, e `chiave`/`di_base` non si possono cambiare
 - `destinatari text not null` default `'consenso'`: uno tra
   - `'singolo'`: solo il tipo `ordine_arrivato`, un cliente alla volta dalla scheda Ordini
@@ -395,8 +395,9 @@ Un pezzo sconosciuto resta com'è.
 | `ordine_arrivato`, "Ordine arrivato", `singolo`, 1 | "Avviso completo": «Buongiorno {nome}, il suo ordine è arrivato alla {negozio}. Può passare a ritirarlo negli orari di apertura: {orari}. Grazie!» | sì |
 | | "Avviso breve": «Buongiorno {nome}, è arrivato il suo ordine. La aspettiamo alla {negozio}!» | |
 | `offerta`, "Offerta", `consenso`, 2 | "Nuove offerte": «Buongiorno {nome}, alla {negozio} ci sono nuove offerte! Le trova nell'immagine. La aspettiamo!» | sì |
-| `chiusura`, "Chiusura", `consenso_e_ordini`, 3 | "Chiusura straordinaria": «Gentile {nome}, la avvisiamo che la {negozio} resterà chiusa {data}. Ci scusiamo per il disagio.» | sì |
-| `altro`, "Altro", `consenso`, 4 | "Messaggio libero": «Buongiorno {nome}, » | sì |
+| `giornata`, "Giornata speciale", `consenso`, 3 | "Giornata speciale" (preferito), "Controllo dell'udito", "Analisi della pelle": giornate gratuite in negozio, con {data} e invito a prenotare | sì (il primo) |
+| `chiusura`, "Chiusura", `consenso_e_ordini`, 4 | "Chiusura straordinaria": «Gentile {nome}, la avvisiamo che la {negozio} resterà chiusa {data}. Ci scusiamo per il disagio.» | sì |
+| `altro`, "Altro", `consenso`, 5 | "Messaggio libero": «Buongiorno {nome}, » | sì |
 
 **Funzioni pubbliche di `messaggi.js`:**
 - `componiMessaggio(testo, cliente, ordine, opzioni)` → testo finale. `opzioni = { data: "AAAA-MM-GG" o null, conFraseSalva: boolean, conFraseStop: boolean }`. Sostituisce i pezzi e aggiunge le frasi. `ordine` può essere null.
