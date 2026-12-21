@@ -1017,7 +1017,7 @@ async function provaSecondoCaricamento() {
   controlla("i tipi di base restano 5", tipi === 5, tipi);
   var regole = await valoreAdmin(
     "select count(*)::int as v from pg_policies where (schemaname = 'public') or (schemaname = 'storage' and policyname like 'immagini_staff_%')");
-  controlla("le regole sono ancora tutte (10 + 4)", regole === 14, regole);
+  controlla("le regole sono ancora tutte (12 + 4)", regole === 16, regole);
 
   // dopo il secondo giro le protezioni valgono ancora
   var r = await come(ANONIMO, "select * from public.clienti");
@@ -1070,6 +1070,77 @@ async function provaStop() {
   await come(PROPRIETARIA, "delete from public.modelli where nome = 'Giusta'");
 }
 
+// Giornate speciali e prenotazioni con gli orari a scaglioni
+async function provaGiornate() {
+  titolo("Giornate speciali e prenotazioni");
+  var r = await come(PROPRIETARIA, "insert into public.clienti (nome, telefono) values ('Gina', '393330000011') returning id");
+  var gina = r.righe[0].id;
+  r = await come(PROPRIETARIA, "insert into public.clienti (nome, telefono) values ('Pino', '393330000012') returning id");
+  var pino = r.righe[0].id;
+
+  // 9:00-10:00, una visita ogni 20 minuti: orari 9:00, 9:20, 9:40
+  r = await come(PROPRIETARIA, "insert into public.giornate (titolo, data, ora_inizio, ora_fine, durata_minuti) values ('Controllo dell''udito', current_date + 10, '09:00', '10:00', 20) returning id");
+  deveRiuscire("la proprietaria crea una giornata", r);
+  var giornata = r.righe[0].id;
+  r = await come(PROPRIETARIA, "insert into public.giornate (titolo, data, ora_inizio, ora_fine) values ('Sbagliata', current_date, '10:00', '09:00')");
+  deveFallire("una giornata che finisce prima di iniziare è rifiutata", r, "giornate_orari_validi");
+
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:00')", [giornata, gina]);
+  deveRiuscire("prenota Gina alle 9:00", r);
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:00')", [giornata, pino]);
+  deveFallire("le 9:00 sono già occupate", r, "già occupato");
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:10')", [giornata, pino]);
+  deveFallire("le 9:10 non sono un orario della giornata", r, "non è uno degli orari");
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:50')", [giornata, pino]);
+  deveFallire("le 9:50 non bastano per una visita di 20 minuti", r, "fuori dalla giornata");
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:40')", [giornata, pino]);
+  deveRiuscire("prenota Pino alle 9:40, l'ultimo orario", r);
+  r = await come(PROPRIETARIA, "insert into public.prenotazioni (giornata_id, cliente_id, orario) values ($1, $2, '09:20')", [giornata, gina]);
+  deveFallire("Gina non si prenota due volte alla stessa giornata", r, "prenotazioni_una_per_cliente");
+  r = await come(PROPRIETARIA, "update public.prenotazioni set orario = '09:20' where giornata_id = $1 and cliente_id = $2", [giornata, gina]);
+  deveRiuscire("Gina si sposta alle 9:20", r);
+
+  // con 2 posti per orario ci stanno due persone alla stessa ora
+  await come(PROPRIETARIA, "update public.giornate set posti_per_orario = 2 where id = $1", [giornata]);
+  r = await come(PROPRIETARIA, "update public.prenotazioni set orario = '09:20' where giornata_id = $1 and cliente_id = $2", [giornata, pino]);
+  deveRiuscire("con 2 posti per orario Pino sta alle 9:20 con Gina", r);
+
+  // chi non è la proprietaria con il codice non vede e non scrive niente
+  var intrusi = [ANONIMO, ESTRANEO, SENZA_CODICE];
+  for (var i = 0; i < intrusi.length; i++) {
+    r = await come(intrusi[i], "select count(*)::int as n from public.prenotazioni");
+    var visti = 0;
+    if (r.errore === null) {
+      visti = r.righe[0].n;
+    }
+    controlla(intrusi[i].nome + " non vede le prenotazioni", visti === 0, messaggioErrore(r));
+    r = await come(intrusi[i], "insert into public.giornate (titolo, data, ora_inizio, ora_fine) values ('Intrusa', current_date, '09:00', '10:00')");
+    deveFallire(intrusi[i].nome + " non crea giornate", r);
+  }
+
+  // dati del cliente e copia di sicurezza
+  r = await come(PROPRIETARIA, "select public.dati_cliente($1) as v", [gina]);
+  var dati = primoValore(r);
+  controlla("i dati di Gina comprendono la sua prenotazione", dati !== null && dati.prenotazioni.length === 1 && dati.prenotazioni[0].giornata === "Controllo dell'udito", JSON.stringify(dati && dati.prenotazioni));
+  r = await come(PROPRIETARIA, "select public.copia_di_tutto() as v");
+  var copia = primoValore(r);
+  controlla("la copia di sicurezza comprende giornate e prenotazioni", copia !== null && copia.giornate.length >= 1 && copia.prenotazioni.length >= 2);
+
+  // pulizia: una giornata di più di 12 mesi fa sparisce, chi è prenotato a una giornata futura resta
+  await admin("update public.clienti set creato = now() - interval '30 months', ultimo_ordine = null where id = $1", [gina]);
+  r = await admin("insert into public.giornate (titolo, data, ora_inizio, ora_fine) values ('Vecchia', current_date - interval '13 months', '09:00', '10:00') returning id");
+  await admin("select public.pulizia_automatica()");
+  var vecchia = await valoreAdmin("select count(*)::int as v from public.giornate where titolo = 'Vecchia'");
+  controlla("la pulizia cancella la giornata di più di 12 mesi fa", vecchia === 0, vecchia);
+  var ginaResta = await valoreAdmin("select count(*)::int as v from public.clienti where id = $1", [gina]);
+  controlla("la pulizia non cancella chi è prenotato a una giornata che deve ancora venire", ginaResta === 1, ginaResta);
+
+  // cancellando un cliente spariscono anche le sue prenotazioni
+  await come(PROPRIETARIA, "delete from public.clienti where id = $1", [pino]);
+  var restano = await valoreAdmin("select count(*)::int as v from public.prenotazioni where cliente_id = $1", [pino]);
+  controlla("cancellando Pino sparisce anche la sua prenotazione", restano === 0, restano);
+}
+
 async function principale() {
   db = new pglite.PGlite();
   try {
@@ -1094,6 +1165,7 @@ async function principale() {
     await provaRegistro();
     await provaPulizia();
     await provaStop();
+    await provaGiornate();
     await provaSecondoCaricamento();
   } catch (errore) {
     quantiErrori = quantiErrori + 1;

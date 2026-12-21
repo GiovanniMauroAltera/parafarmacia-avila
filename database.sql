@@ -919,7 +919,15 @@ begin
                                           'saltato', i.saltato) order by a.creato)
                                    from public.invii i
                                    join public.avvisi a on a.id = i.avviso_id
-                                  where i.cliente_id = p_cliente_id), '[]'::json)
+                                  where i.cliente_id = p_cliente_id), '[]'::json),
+    'prenotazioni', coalesce((select json_agg(json_build_object(
+                                       'giornata', g.titolo,
+                                       'data', g.data,
+                                       'orario', p.orario,
+                                       'presente', p.presente) order by g.data, p.orario)
+                                from public.prenotazioni p
+                                join public.giornate g on g.id = p.giornata_id
+                               where p.cliente_id = p_cliente_id), '[]'::json)
   ) into risultato;
 
   return risultato;
@@ -954,7 +962,9 @@ begin
     'modelli', coalesce((select json_agg(x order by x.creato) from public.modelli x), '[]'::json),
     'miei_prodotti', coalesce((select json_agg(x order by x.creato) from public.miei_prodotti x), '[]'::json),
     'avvisi', coalesce((select json_agg(x order by x.creato) from public.avvisi x), '[]'::json),
-    'invii', coalesce((select json_agg(x order by x.avviso_id, x.posizione) from public.invii x), '[]'::json)
+    'invii', coalesce((select json_agg(x order by x.avviso_id, x.posizione) from public.invii x), '[]'::json),
+    'giornate', coalesce((select json_agg(x order by x.data, x.ora_inizio) from public.giornate x), '[]'::json),
+    'prenotazioni', coalesce((select json_agg(x order by x.giornata_id, x.orario) from public.prenotazioni x), '[]'::json)
   ) into risultato;
 
   return risultato;
@@ -966,6 +976,7 @@ $$;
 --     ultimo_ordine o, se non ha mai ordinato, da quando è stato creato),
 --     tranne chi ha ancora un ordine in attesa o arrivato;
 --   - avvisi finiti o annullati da più di 12 mesi;
+--   - giornate (con le loro prenotazioni) passate da più di 12 mesi;
 --   - righe del registro più vecchie di 24 mesi.
 -- Non controlla e_staff(): nessuno dall'app la può chiamare.
 create or replace function public.pulizia_automatica()
@@ -978,6 +989,7 @@ declare
   mesi int;
   clienti_cancellati int;
   avvisi_cancellati int;
+  giornate_cancellate int;
   registro_cancellato int;
 begin
   select x.mesi_conservazione into mesi from public.impostazioni x where x.id = 1;
@@ -989,7 +1001,11 @@ begin
    where coalesce(c.ultimo_ordine, c.creato) < now() - mesi * interval '1 month'
      and not exists (select 1 from public.ordini o
                       where o.cliente_id = c.id
-                        and o.stato in ('in_attesa', 'arrivato'));
+                        and o.stato in ('in_attesa', 'arrivato'))
+     and not exists (select 1 from public.prenotazioni p
+                      join public.giornate g on g.id = p.giornata_id
+                      where p.cliente_id = c.id
+                        and g.data >= current_date);
   get diagnostics clienti_cancellati = row_count;
 
   delete from public.avvisi a
@@ -997,12 +1013,17 @@ begin
      and coalesce(a.finito_il, a.creato) < now() - interval '12 months';
   get diagnostics avvisi_cancellati = row_count;
 
+  delete from public.giornate g
+   where g.data < current_date - interval '12 months';
+  get diagnostics giornate_cancellate = row_count;
+
   delete from public.registro r
    where r.quando < now() - interval '24 months';
   get diagnostics registro_cancellato = row_count;
 
   return json_build_object('clienti', clienti_cancellati,
                            'avvisi', avvisi_cancellati,
+                           'giornate', giornate_cancellate,
                            'registro', registro_cancellato);
 end;
 $$;
@@ -1195,3 +1216,112 @@ end $$;
 -- select id, 'Proprietaria' from auth.users where email = 'email.della.proprietaria@esempio.it'
 -- on conflict (user_id) do nothing;
 -- =====================================================================
+
+
+-- =====================================================================
+-- 8. Giornate speciali e prenotazioni (aggiunte il 21/12/2026)
+--    Una giornata (per esempio "Controllo dell'udito") ha una data, un
+--    orario di inizio e di fine e la durata di ogni visita: gli orari
+--    sono 9:00, 9:20, 9:40... La proprietaria segna a mano chi si prenota.
+-- =====================================================================
+
+create table if not exists public.giornate (
+  id uuid primary key default gen_random_uuid(),
+  titolo text not null,
+  data date not null,
+  ora_inizio time not null,
+  ora_fine time not null,
+  durata_minuti int not null default 20,
+  posti_per_orario int not null default 1,
+  note text not null default '',
+  annullata boolean not null default false,
+  creato timestamptz not null default now(),
+  aggiornato timestamptz not null default now(),
+  constraint giornate_titolo_valido check (char_length(titolo) between 1 and 100 and btrim(titolo) <> ''),
+  constraint giornate_orari_validi check (ora_fine > ora_inizio),
+  constraint giornate_durata_valida check (durata_minuti between 5 and 240),
+  constraint giornate_posti_validi check (posti_per_orario between 1 and 20),
+  constraint giornate_note_valide check (char_length(note) <= 500)
+);
+
+create table if not exists public.prenotazioni (
+  id uuid primary key default gen_random_uuid(),
+  giornata_id uuid not null references public.giornate (id) on delete cascade,
+  cliente_id uuid not null references public.clienti (id) on delete cascade,
+  orario time not null,
+  presente boolean,              -- null = non ancora segnato
+  confermata_il timestamptz,     -- quando gli è stato mandato il messaggio di conferma
+  promemoria_il timestamptz,     -- quando gli è stato mandato il promemoria
+  note text not null default '',
+  creato timestamptz not null default now(),
+  aggiornato timestamptz not null default now(),
+  constraint prenotazioni_una_per_cliente unique (giornata_id, cliente_id),
+  constraint prenotazioni_note_valide check (char_length(note) <= 300)
+);
+create index if not exists prenotazioni_giornata on public.prenotazioni (giornata_id, orario);
+create index if not exists prenotazioni_cliente on public.prenotazioni (cliente_id);
+
+-- L'orario deve essere uno di quelli della giornata e non già pieno
+create or replace function public.prenotazioni_controlla_orario()
+returns trigger
+language plpgsql
+set search_path = ''
+as $$
+declare
+  riga_giornata public.giornate;
+  minuti int;
+  occupati int;
+begin
+  -- blocco la giornata: due prenotazioni insieme non prendono lo stesso posto
+  select * into riga_giornata from public.giornate where id = new.giornata_id for update;
+  if not found then
+    raise exception 'Giornata non trovata';
+  end if;
+  if new.orario < riga_giornata.ora_inizio
+     or new.orario + (riga_giornata.durata_minuti || ' minutes')::interval > riga_giornata.ora_fine then
+    raise exception 'L''orario % è fuori dalla giornata', to_char(new.orario, 'HH24:MI');
+  end if;
+  minuti := (extract(epoch from (new.orario - riga_giornata.ora_inizio)) / 60)::int;
+  if minuti % riga_giornata.durata_minuti <> 0 then
+    raise exception 'L''orario % non è uno degli orari della giornata', to_char(new.orario, 'HH24:MI');
+  end if;
+  select count(*) into occupati
+    from public.prenotazioni p
+   where p.giornata_id = new.giornata_id
+     and p.orario = new.orario
+     and p.id <> new.id;
+  if occupati >= riga_giornata.posti_per_orario then
+    raise exception 'L''orario % è già occupato', to_char(new.orario, 'HH24:MI');
+  end if;
+  return new;
+end;
+$$;
+
+create or replace trigger prenotazioni_controlli before insert or update of orario, giornata_id on public.prenotazioni
+  for each row execute function public.prenotazioni_controlla_orario();
+create or replace trigger giornate_aggiornato before update on public.giornate
+  for each row execute function public.metti_aggiornato();
+create or replace trigger prenotazioni_aggiornato before update on public.prenotazioni
+  for each row execute function public.metti_aggiornato();
+create or replace trigger registro_giornate after insert or update or delete on public.giornate
+  for each row execute function public.scrivi_registro();
+create or replace trigger registro_prenotazioni after insert or update or delete on public.prenotazioni
+  for each row execute function public.scrivi_registro();
+
+alter table public.giornate enable row level security;
+alter table public.prenotazioni enable row level security;
+
+drop policy if exists "solo_staff" on public.giornate;
+create policy "solo_staff" on public.giornate
+  for all to authenticated
+  using ((select public.e_staff())) with check ((select public.e_staff()));
+
+drop policy if exists "solo_staff" on public.prenotazioni;
+create policy "solo_staff" on public.prenotazioni
+  for all to authenticated
+  using ((select public.e_staff())) with check ((select public.e_staff()));
+
+revoke all on table public.giornate, public.prenotazioni from public, anon, authenticated;
+grant select, insert, update, delete on table public.giornate, public.prenotazioni to authenticated;
+revoke all on function public.prenotazioni_controlla_orario() from public, anon, authenticated;
+

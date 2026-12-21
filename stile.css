@@ -355,7 +355,7 @@ input[autocomplete="one-time-code"] {
   bottom: 0;
   z-index: 60;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(5, 1fr);
   padding: 4px max(4px, env(safe-area-inset-right)) env(safe-area-inset-bottom) max(4px, env(safe-area-inset-left));
   background: var(--bianco);
   border-top: 1px solid var(--bordo);
@@ -1741,4 +1741,39 @@ p.campo-etichetta {
   width: 100%;
   pointer-events: auto;
   box-shadow: var(--ombra-forte);
+}
+
+/* Scheda Giornate: una persona prenotata dentro il riquadro del suo orario */
+.giornate-prenotato {
+  margin: 8px 0;
+  padding: 10px 0 4px;
+  border-top: 1px solid var(--bordo);
+}
+
+.giornate-prenotato .pillola,
+.giornate-prenotato .etichetta-stato {
+  margin: 4px 6px 0 0;
+}
+
+/* ogni orario è una riga compatta: ora e "+ Prenota" affiancati */
+.giornate-orario {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  padding: 10px 14px;
+}
+
+.giornate-orario > .carta-titolo {
+  min-width: 56px;
+  margin: 0;
+}
+
+.giornate-orario > .giornate-prenotato {
+  flex-basis: 100%;
+  margin: 0;
+}
+
+#scheda-giornate .elenco {
+  gap: 8px;
 }

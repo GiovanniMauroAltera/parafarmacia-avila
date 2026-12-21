@@ -48,6 +48,7 @@ parafarmacia/
   ordini.js             agente 4
   clienti.js            agente 4
   avvisi.js             agente 5
+  giornate.js           aggiunto il 21/12 (scheda Giornate: giornate speciali e prenotazioni)
   impostazioni.js       agente 6
   cartello.html, privacy.html, qr.js, LEGGIMI.md      agente 7 (cartello.js e privacy.js se servono)
   prodotti/             agente 8 (farmaci.json, dispositivi.json, info.json)

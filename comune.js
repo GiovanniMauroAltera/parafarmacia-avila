@@ -26,7 +26,7 @@ var STATO = {
 };
 
 // I nomi delle quattro schede
-var comuneSchede = ["ordini", "clienti", "avvisi", "impostazioni"];
+var comuneSchede = ["ordini", "clienti", "avvisi", "giornate", "impostazioni"];
 
 // Chiavi della memoria della scheda del browser (sessionStorage)
 var comuneChiaveVersione = "parafarmacia_versione_ricaricata";
@@ -338,6 +338,9 @@ function comuneDisegnaScheda(nome) {
   }
   if (nome === "avvisi" && typeof disegnaAvvisi === "function") {
     funzione = disegnaAvvisi;
+  }
+  if (nome === "giornate" && typeof disegnaGiornate === "function") {
+    funzione = disegnaGiornate;
   }
   if (nome === "impostazioni" && typeof disegnaImpostazioni === "function") {
     funzione = disegnaImpostazioni;

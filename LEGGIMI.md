@@ -103,6 +103,20 @@ In cima alla scheda ci sono i filtri per vedere solo gli ordini in attesa, quell
 Puoi fermarti quando vuoi: il punto a cui sei arrivata resta salvato. Puoi anche iniziare dal PC e finire dal telefono.
 Dopo **40 messaggi nello stesso giorno** l'app ti consiglia di continuare il giorno dopo (vedi "Per non farti bloccare il numero").
 
+## Giornate (udito, pelle e le altre giornate gratuite)
+
+1. Premi **+ Nuova giornata**: scrivi che giornata è (ci sono già i bottoni "Controllo dell'udito", "Analisi della pelle"...), la data, dalle e alle, quanto dura ogni visita e quante persone per ogni orario (di solito 1). Sotto vedi subito gli orari che verranno, per esempio 9:00, 9:20, 9:40.
+2. Per farla sapere ai clienti vai in **Avvisi** e usa il tipo **Giornata speciale** (con il volantino come immagine).
+3. Quando qualcuno ti risponde "mi prenoto", apri la giornata e premi **+ Prenota** accanto all'orario che vuole: cerchi il cliente (o lo crei con "+ Nuovo cliente") e premi **Prenota**. Un orario pieno non si può prendere due volte.
+4. Accanto a ogni prenotato:
+   - **Conferma** apre WhatsApp con il messaggio di conferma già scritto (giornata, data e ora);
+   - **Promemoria** è per il giorno prima;
+   - **Sposta** cambia l'orario, **Togli** libera il posto.
+5. Il giorno della giornata compaiono **✓ Presente** e **✗ Assente**, per segnare chi è venuto.
+6. Se la giornata salta: **Annulla la giornata** e poi il tasto 💬 accanto a ogni prenotato manda il messaggio "la giornata è annullata".
+
+Le giornate passate da più di 12 mesi si cancellano da sole, con le loro prenotazioni.
+
 ## Impostazioni
 
 - **Negozio**: il nome, il numero WhatsApp del negozio (con il prefisso) e gli orari. Il nome e gli orari finiscono nei messaggi.
