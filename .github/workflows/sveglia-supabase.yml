@@ -13,12 +13,11 @@ on:
 permissions: {}
 
 env:
-  # DA RIEMPIRE ALLA PUBBLICAZIONE: l'indirizzo del progetto Supabase,
-  # per esempio https://abcdefghijklmnop.supabase.co (senza / in fondo).
-  INDIRIZZO_SUPABASE: "https://DA-RIEMPIRE.supabase.co"
-  # DA RIEMPIRE ALLA PUBBLICAZIONE: la chiave PUBBLICA (sb_publishable_...),
-  # la stessa di configurazione.js. MAI la chiave segreta.
-  CHIAVE_PUBBLICA: "sb_publishable_DA_RIEMPIRE"
+  # L'indirizzo del progetto Supabase della parafarmacia (senza / in fondo)
+  INDIRIZZO_SUPABASE: "https://teyabnywgosrcvuwutue.supabase.co"
+  # La chiave PUBBLICA (sb_publishable_...), la stessa di configurazione.js.
+  # MAI la chiave segreta.
+  CHIAVE_PUBBLICA: "sb_publishable_eu27T63VsseQBkeVzGED5Q_k1lNyoYR"
 
 jobs:
   sveglia:
